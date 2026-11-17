@@ -13,6 +13,10 @@ private:
 			Revealed,
 			Flagged
 		};
+	
+	public:
+		bool HasMeme() const;
+		void SetMeme();
 
 	private:
 		bool hasMeme = false;
@@ -21,9 +25,13 @@ private:
 
 public:
 	void Draw(Graphics& gfx) const;
+	void SpawnMemes();
 	RectI GetRect() const;
+	const Tile& TileAt(const Vei2& gridPos) const;
+	Tile& TileAt(const Vei2& gridPos);
 
 private:
+	static constexpr int nMemes = 40;
 	static constexpr int width = 40;
 	static constexpr int height = 30;
 	Vei2 gridPos = { 0, 0 };
