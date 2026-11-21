@@ -5,19 +5,12 @@
 void MemeField::Draw(Graphics& gfx) const
 {
 	gfx.DrawRect(GetRect(), SpriteCodex::baseColor);
-	for (int y = gridPos.y; y < height; y++)
+	for (int y = startGridPos.y; y < height; y++)
 	{
-		for (int x = gridPos.x; x < width; x++)
+		for (int x = startGridPos.x; x < width; x++)
 		{
-			const Vei2 gridLoc = { x, y };
-			if (TileAt(gridLoc).HasMeme())
-			{
-				SpriteCodex::DrawTileBomb(gridLoc * SpriteCodex::tileSize, gfx);
-			}
-			else
-			{
-				SpriteCodex::DrawTileButton(gridLoc * SpriteCodex::tileSize, gfx);
-			}
+			const Vei2 gridPos = { x, y };
+			TileAt(gridPos).Draw(gridPos, gfx);
 		}
 	}
 }
@@ -43,7 +36,7 @@ void MemeField::SpawnMemes()
 
 RectI MemeField::GetRect() const
 {
-	return RectI(gridPos, width * SpriteCodex::tileSize, height * SpriteCodex::tileSize);
+	return RectI(startGridPos, width * SpriteCodex::tileSize, height * SpriteCodex::tileSize);
 }
 
 const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
@@ -51,9 +44,32 @@ const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
 	return tiles[gridPos.y * width + gridPos.x];
 }
 
+void MemeField::Reveal(const Vei2& screenPos)
+{
+	const int titleSize = SpriteCodex::tileSize;
+	const Vei2 gridPos = { screenPos.x / titleSize, screenPos.y / titleSize };
+	TileAt(gridPos).Reveal();
+}
+
 MemeField::Tile& MemeField::TileAt(const Vei2& gridPos)
 {
 	return tiles[gridPos.y * width + gridPos.x];
+}
+
+void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
+{
+	if (hasMeme)
+	{
+		SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
+	}
+	else if (state == State::Revealed)
+	{
+		SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
+	}
+	else
+	{
+		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+	}
 }
 
 bool MemeField::Tile::HasMeme() const
@@ -64,4 +80,12 @@ bool MemeField::Tile::HasMeme() const
 void MemeField::Tile::SetMeme()
 {
 	hasMeme = true;
+}
+
+void MemeField::Tile::Reveal()
+{
+	if (state != State::Flagged && state == State::Hidden)
+	{
+		state = State::Revealed;
+	}
 }

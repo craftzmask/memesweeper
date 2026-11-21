@@ -1,5 +1,6 @@
 #pragma once
 #include "Graphics.h"
+#include "Vei2.h"
 
 class MemeField
 {
@@ -15,8 +16,10 @@ private:
 		};
 	
 	public:
+		void Draw(const Vei2& gridPos, Graphics& gfx) const;
 		bool HasMeme() const;
 		void SetMeme();
+		void Reveal();
 
 	private:
 		bool hasMeme = false;
@@ -28,12 +31,13 @@ public:
 	void SpawnMemes();
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
+	void Reveal(const Vei2& screenPos);
 	Tile& TileAt(const Vei2& gridPos);
 
 private:
 	static constexpr int nMemes = 40;
 	static constexpr int width = 40;
 	static constexpr int height = 30;
-	Vei2 gridPos = { 0, 0 };
+	Vei2 startGridPos = { 0, 0 };
 	Tile tiles[width * height];
 };
