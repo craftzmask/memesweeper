@@ -44,5 +44,7 @@ private:
 	/********************************/
 	/*  User Variables              */
 	MemeField memeField;
+	bool isLeftPressedReleased = true;
+	bool isRightPressedReleased = true;
 	/********************************/
 };

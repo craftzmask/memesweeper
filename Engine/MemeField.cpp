@@ -51,6 +51,13 @@ void MemeField::Reveal(const Vei2& screenPos)
 	TileAt(gridPos).Reveal();
 }
 
+void MemeField::Flag(const Vei2& screenPos)
+{
+	const int titleSize = SpriteCodex::tileSize;
+	const Vei2 gridPos = { screenPos.x / titleSize, screenPos.y / titleSize };
+	TileAt(gridPos).Flag();
+}
+
 MemeField::Tile& MemeField::TileAt(const Vei2& gridPos)
 {
 	return tiles[gridPos.y * width + gridPos.x];
@@ -65,6 +72,11 @@ void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 	else if (state == State::Revealed)
 	{
 		SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
+	}
+	else if (state == State::Flagged)
+	{
+		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+		SpriteCodex::DrawTileFlag(gridPos * SpriteCodex::tileSize, gfx);
 	}
 	else
 	{
@@ -87,5 +99,17 @@ void MemeField::Tile::Reveal()
 	if (state != State::Flagged && state == State::Hidden)
 	{
 		state = State::Revealed;
+	}
+}
+
+void MemeField::Tile::Flag()
+{
+	if (state == State::Hidden)
+	{
+		state = State::Flagged;
+	}
+	else if (state == State::Flagged)
+	{
+		state = State::Hidden;
 	}
 }

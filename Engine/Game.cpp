@@ -41,7 +41,28 @@ void Game::UpdateModel()
 {
 	if (wnd.mouse.LeftIsPressed())
 	{
-		memeField.Reveal(wnd.mouse.GetPos());
+		if (isLeftPressedReleased)
+		{
+			memeField.Reveal(wnd.mouse.GetPos());
+			isLeftPressedReleased = false;
+		}
+	}
+	else
+	{
+		isLeftPressedReleased = true;
+	}
+	
+	if (wnd.mouse.RightIsPressed())
+	{
+		if (isRightPressedReleased)
+		{
+			memeField.Flag(wnd.mouse.GetPos());
+			isRightPressedReleased = false;
+		}
+	}
+	else
+	{
+		isRightPressedReleased = true;
 	}
 }
 

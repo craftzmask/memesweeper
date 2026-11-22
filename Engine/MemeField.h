@@ -20,6 +20,7 @@ private:
 		bool HasMeme() const;
 		void SetMeme();
 		void Reveal();
+		void Flag();
 
 	private:
 		bool hasMeme = false;
@@ -32,6 +33,7 @@ public:
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
 	void Reveal(const Vei2& screenPos);
+	void Flag(const Vei2& screenPos);
 	Tile& TileAt(const Vei2& gridPos);
 
 private:
