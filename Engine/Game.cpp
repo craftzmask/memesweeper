@@ -39,30 +39,33 @@ void Game::Go()
 
 void Game::UpdateModel()
 {
-	if (wnd.mouse.LeftIsPressed())
+	if (memeField.Contains(wnd.mouse.GetPos()))
 	{
-		if (isLeftPressedReleased && memeField.Contains(wnd.mouse.GetPos()))
+		if (wnd.mouse.LeftIsPressed())
 		{
-			memeField.Reveal(wnd.mouse.GetPos());
-			isLeftPressedReleased = false;
+			if (isLeftPressedReleased)
+			{
+				memeField.Reveal(wnd.mouse.GetPos());
+				isLeftPressedReleased = false;
+			}
 		}
-	}
-	else
-	{
-		isLeftPressedReleased = true;
-	}
-	
-	if (wnd.mouse.RightIsPressed())
-	{
-		if (isRightPressedReleased && memeField.Contains(wnd.mouse.GetPos()))
+		else
 		{
-			memeField.Flag(wnd.mouse.GetPos());
-			isRightPressedReleased = false;
+			isLeftPressedReleased = true;
 		}
-	}
-	else
-	{
-		isRightPressedReleased = true;
+
+		if (wnd.mouse.RightIsPressed())
+		{
+			if (isRightPressedReleased)
+			{
+				memeField.Flag(wnd.mouse.GetPos());
+				isRightPressedReleased = false;
+			}
+		}
+		else
+		{
+			isRightPressedReleased = true;
+		}
 	}
 }
 
