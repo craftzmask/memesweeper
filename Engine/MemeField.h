@@ -1,5 +1,6 @@
 #pragma once
 #include "Graphics.h"
+#include "RectI.h"
 #include "Vei2.h"
 
 class MemeField
@@ -35,6 +36,7 @@ public:
 	void Reveal(const Vei2& screenPos);
 	void Flag(const Vei2& screenPos);
 	Tile& TileAt(const Vei2& gridPos);
+	bool Contains(const Vei2& point) const;
 
 private:
 	static constexpr int nMemes = 40;
