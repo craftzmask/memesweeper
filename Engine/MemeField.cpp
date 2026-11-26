@@ -2,20 +2,9 @@
 #include "SpriteCodex.h"
 #include <random>
 
-void MemeField::Draw(Graphics& gfx) const
-{
-	gfx.DrawRect(GetRect(), SpriteCodex::baseColor);
-	for (int y = startGridPos.y; y < height; y++)
-	{
-		for (int x = startGridPos.x; x < width; x++)
-		{
-			const Vei2 gridPos = { x, y };
-			TileAt(gridPos).Draw(gridPos, gfx);
-		}
-	}
-}
-
-void MemeField::SpawnMemes()
+MemeField::MemeField(int nMemes)
+	:
+	nMemes(nMemes)
 {
 	std::random_device rd;
 	std::mt19937 rng(rd());
@@ -31,6 +20,31 @@ void MemeField::SpawnMemes()
 		}
 
 		TileAt(pos).SetMeme();
+	}
+
+	for (int y = 0; y < height; y++)
+	{
+		for (int x = 0; x < width; x++)
+		{
+			const Vei2 pos = { x, y };
+			if (!TileAt(pos).HasMeme())
+			{
+				TileAt(pos).SetNeighborMemes(CountMemes(pos));
+			}
+		}
+	}
+}
+
+void MemeField::Draw(Graphics& gfx) const
+{
+	gfx.DrawRect(GetRect(), SpriteCodex::baseColor);
+	for (int y = startGridPos.y; y < height; y++)
+	{
+		for (int x = startGridPos.x; x < width; x++)
+		{
+			const Vei2 gridPos = { x, y };
+			TileAt(gridPos).Draw(gridPos, gfx);
+		}
 	}
 }
 
@@ -69,6 +83,35 @@ bool MemeField::Contains(const Vei2& point) const
 	return point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom;
 }
 
+int MemeField::CountMemes(const Vei2& gridPos) const
+{
+	int count = 0;
+	for (int j = gridPos.y - 1; j <= gridPos.y + 1; j++)
+	{
+		for (int i = gridPos.x - 1; i <= gridPos.x + 1; i++)
+		{
+			if (j < 0 || j >= height || i < 0 || i >= width)
+			{
+				continue;
+			}
+
+			const Vei2 pos = { i, j };
+			if (TileAt(pos).HasMeme())
+			{
+				count++;
+			}
+		}
+	}
+
+	return count;
+}
+
+MemeField::Tile::Tile(int neighborMemes)
+	:
+	neighborMemes(neighborMemes)
+{
+}
+
 void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 {
 	if (hasMeme)
@@ -87,6 +130,36 @@ void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 	else
 	{
 		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+		switch (neighborMemes)
+		{
+		case 0:
+			SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 1:
+			SpriteCodex::DrawTile1(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 2:
+			SpriteCodex::DrawTile2(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 3:
+			SpriteCodex::DrawTile3(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 4:
+			SpriteCodex::DrawTile4(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 5:
+			SpriteCodex::DrawTile5(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 6:
+			SpriteCodex::DrawTile6(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 7:
+			SpriteCodex::DrawTile7(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		case 8:
+			SpriteCodex::DrawTile8(gridPos * SpriteCodex::tileSize, gfx);
+			break;
+		}
 	}
 }
 
@@ -118,4 +191,9 @@ void MemeField::Tile::Flag()
 	{
 		state = State::Hidden;
 	}
+}
+
+void MemeField::Tile::SetNeighborMemes(int neighborMemes)
+{
+	this->neighborMemes = neighborMemes;
 }

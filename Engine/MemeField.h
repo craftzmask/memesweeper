@@ -17,29 +17,34 @@ private:
 		};
 	
 	public:
+		Tile() = default;
+		Tile(int neighborMemes);
 		void Draw(const Vei2& gridPos, Graphics& gfx) const;
 		bool HasMeme() const;
 		void SetMeme();
 		void Reveal();
 		void Flag();
+		void SetNeighborMemes(int nMemes);
 
 	private:
 		bool hasMeme = false;
 		State state = State::Hidden;
+		int neighborMemes = 0;
 	};
 
 public:
+	MemeField(int nMemes);
 	void Draw(Graphics& gfx) const;
-	void SpawnMemes();
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
 	void Reveal(const Vei2& screenPos);
 	void Flag(const Vei2& screenPos);
 	Tile& TileAt(const Vei2& gridPos);
 	bool Contains(const Vei2& point) const;
+	int CountMemes(const Vei2& gridPos) const;
 
 private:
-	static constexpr int nMemes = 40;
+	int nMemes = 10;
 	static constexpr int width = 40;
 	static constexpr int height = 30;
 	Vei2 startGridPos = { 0, 0 };
