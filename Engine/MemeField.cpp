@@ -106,6 +106,14 @@ int MemeField::CountMemes(const Vei2& gridPos) const
 	return count;
 }
 
+bool MemeField::IsMemeRevealed(const Vei2& screenPos) const
+{
+	const int titleSize = SpriteCodex::tileSize;
+	const Vei2 gridPos = { screenPos.x / titleSize, screenPos.y / titleSize };
+	const Tile& tile = tiles[gridPos.y * width + gridPos.x];
+	return tile.IsRevealed() && tile.HasMeme();
+}
+
 MemeField::Tile::Tile(int neighborMemes)
 	:
 	neighborMemes(neighborMemes)
@@ -127,9 +135,12 @@ void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
 		SpriteCodex::DrawTileFlag(gridPos * SpriteCodex::tileSize, gfx);
 	}
-	else
+	else if (state == State::Hidden)
 	{
 		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+	}
+	else
+	{
 		switch (neighborMemes)
 		{
 		case 0:
@@ -166,6 +177,11 @@ void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 bool MemeField::Tile::HasMeme() const
 {
 	return hasMeme;
+}
+
+bool MemeField::Tile::IsRevealed() const
+{
+	return state == State::Revealed;
 }
 
 void MemeField::Tile::SetMeme()

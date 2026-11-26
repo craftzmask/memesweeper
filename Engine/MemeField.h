@@ -21,6 +21,7 @@ private:
 		Tile(int neighborMemes);
 		void Draw(const Vei2& gridPos, Graphics& gfx) const;
 		bool HasMeme() const;
+		bool IsRevealed() const;
 		void SetMeme();
 		void Reveal();
 		void Flag();
@@ -42,6 +43,7 @@ public:
 	Tile& TileAt(const Vei2& gridPos);
 	bool Contains(const Vei2& point) const;
 	int CountMemes(const Vei2& gridPos) const;
+	bool IsMemeRevealed(const Vei2& screenPos) const;
 
 private:
 	int nMemes = 10;

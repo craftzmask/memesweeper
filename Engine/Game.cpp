@@ -48,6 +48,10 @@ void Game::UpdateModel()
 			if (e.GetType() == Mouse::Event::Type::LPress)
 			{
 				memeField.Reveal(mousePos);
+				if (memeField.IsMemeRevealed(mousePos))
+				{
+					// Gameover~
+				}
 			}
 
 			if (e.GetType() == Mouse::Event::Type::RPress)
