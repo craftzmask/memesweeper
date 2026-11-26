@@ -51,4 +51,5 @@ private:
 	static constexpr int height = 30;
 	Vei2 startGridPos = { 0, 0 };
 	Tile tiles[width * height];
+	bool isMemeRevealed = false;
 };
