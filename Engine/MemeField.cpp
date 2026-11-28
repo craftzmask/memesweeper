@@ -145,7 +145,6 @@ void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& g
 			if (hasMeme)
 			{
 				SpriteCodex::DrawTileBombRed(gridPos * SpriteCodex::tileSize, gfx);
-				SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
 			}
 		}
 		else
