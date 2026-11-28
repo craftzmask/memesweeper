@@ -142,36 +142,7 @@ void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
 	}
 	else
 	{
-		switch (neighborMemes)
-		{
-		case 0:
-			SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 1:
-			SpriteCodex::DrawTile1(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 2:
-			SpriteCodex::DrawTile2(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 3:
-			SpriteCodex::DrawTile3(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 4:
-			SpriteCodex::DrawTile4(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 5:
-			SpriteCodex::DrawTile5(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 6:
-			SpriteCodex::DrawTile6(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 7:
-			SpriteCodex::DrawTile7(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		case 8:
-			SpriteCodex::DrawTile8(gridPos * SpriteCodex::tileSize, gfx);
-			break;
-		}
+		SpriteCodex::DrawTileNumber(neighborMemes, gridPos * SpriteCodex::tileSize, gfx);
 	}
 }
 
