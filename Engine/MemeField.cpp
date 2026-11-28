@@ -43,7 +43,7 @@ void MemeField::Draw(Graphics& gfx) const
 		for (int x = startGridPos.x; x < width; x++)
 		{
 			const Vei2 gridPos = { x, y };
-			TileAt(gridPos).Draw(gridPos, gfx);
+			TileAt(gridPos).Draw(gridPos, isMemeRevealed, gfx);
 		}
 	}
 }
@@ -60,20 +60,26 @@ const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
 
 void MemeField::Reveal(const Vei2& screenPos)
 {
-	const int titleSize = SpriteCodex::tileSize;
-	Tile& tile = TileAt({ screenPos.x / titleSize, screenPos.y / titleSize });
-	tile.Reveal();
-	if (tile.HasMeme())
+	if (!isMemeRevealed)
 	{
-		isMemeRevealed = true;
+		const int titleSize = SpriteCodex::tileSize;
+		Tile& tile = TileAt({ screenPos.x / titleSize, screenPos.y / titleSize });
+		tile.Reveal();
+		if (tile.HasMeme())
+		{
+			isMemeRevealed = true;
+		}
 	}
 }
 
 void MemeField::Flag(const Vei2& screenPos)
 {
-	const int titleSize = SpriteCodex::tileSize;
-	const Vei2 gridPos = { screenPos.x / titleSize, screenPos.y / titleSize };
-	TileAt(gridPos).Flag();
+	if (!isMemeRevealed)
+	{
+		const int titleSize = SpriteCodex::tileSize;
+		const Vei2 gridPos = { screenPos.x / titleSize, screenPos.y / titleSize };
+		TileAt(gridPos).Flag();
+	}
 }
 
 MemeField::Tile& MemeField::TileAt(const Vei2& gridPos)
@@ -121,28 +127,62 @@ MemeField::Tile::Tile(int neighborMemes)
 {
 }
 
-void MemeField::Tile::Draw(const Vei2& gridPos, Graphics& gfx ) const
+void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& gfx) const
 {
-	if (hasMeme)
+	if (isMemeRevealed)
 	{
-		SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
-	}
-	else if (state == State::Revealed)
-	{
-		SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
-	}
-	else if (state == State::Flagged)
-	{
-		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
-		SpriteCodex::DrawTileFlag(gridPos * SpriteCodex::tileSize, gfx);
-	}
-	else if (state == State::Hidden)
-	{
-		SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+		if (state == State::Flagged)
+		{
+			SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+			SpriteCodex::DrawTileFlag(gridPos * SpriteCodex::tileSize, gfx);
+			if (!hasMeme)
+			{
+				SpriteCodex::DrawTileCross(gridPos * SpriteCodex::tileSize, gfx);
+			}
+		}
+		else if (state == State::Revealed)
+		{
+			if (hasMeme)
+			{
+				SpriteCodex::DrawTileBombRed(gridPos * SpriteCodex::tileSize, gfx);
+				SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
+			}
+		}
+		else
+		{
+			if (hasMeme)
+			{
+				SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
+			}
+			else
+			{
+				SpriteCodex::DrawTileNumber(neighborMemes, gridPos * SpriteCodex::tileSize, gfx);
+			}
+		}
 	}
 	else
 	{
-		SpriteCodex::DrawTileNumber(neighborMemes, gridPos * SpriteCodex::tileSize, gfx);
+		if (hasMeme)
+		{
+			SpriteCodex::DrawTileBomb(gridPos * SpriteCodex::tileSize, gfx);
+		}
+		else if (state == State::Revealed)
+		{
+			SpriteCodex::DrawTile0(gridPos * SpriteCodex::tileSize, gfx);
+		}
+		else if (state == State::Flagged)
+		{
+			SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+			SpriteCodex::DrawTileFlag(gridPos * SpriteCodex::tileSize, gfx);
+		}
+		else if (state == State::Hidden)
+		{
+			SpriteCodex::DrawTileButton(gridPos * SpriteCodex::tileSize, gfx);
+		}
+		else
+		{
+			SpriteCodex::DrawTileNumber(neighborMemes, gridPos * SpriteCodex::tileSize, gfx);
+		}
 	}
 }
 

@@ -19,7 +19,7 @@ private:
 	public:
 		Tile() = default;
 		Tile(int neighborMemes);
-		void Draw(const Vei2& gridPos, Graphics& gfx) const;
+		void Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& gfx) const;
 		bool HasMeme() const;
 		bool IsRevealed() const;
 		void SetMeme();
