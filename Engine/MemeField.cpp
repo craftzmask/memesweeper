@@ -8,8 +8,8 @@ MemeField::MemeField(int nMemes)
 {
 	std::random_device rd;
 	std::mt19937 rng(rd());
-	std::uniform_int_distribution<int> xDist(0, width);
-	std::uniform_int_distribution<int> yDist(0, height);
+	std::uniform_int_distribution<int> xDist(0, width - 1);
+	std::uniform_int_distribution<int> yDist(0, height - 1);
 
 	for (int i = 0; i < nMemes; i++)
 	{
@@ -62,7 +62,7 @@ const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
 
 void MemeField::Reveal(const Vei2& screenPos)
 {
-	if (!isMemeRevealed)
+	if (!isMemeRevealed && !IsGameWin())
 	{
 		Tile& tile = TileAt(ScreenToGrid(screenPos));
 
