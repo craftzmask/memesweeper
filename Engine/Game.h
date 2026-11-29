@@ -20,8 +20,6 @@
  ******************************************************************************************/
 #pragma once
 
-#include "Keyboard.h"
-#include "Mouse.h"
 #include "Graphics.h"
 #include "MemeField.h"
 #include "Sound.h"
