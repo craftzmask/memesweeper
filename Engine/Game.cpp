@@ -25,7 +25,8 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(3)
+	memeField(3),
+	gameoverSound(L"Engine_spayed.wav")
 {
 }
 
@@ -50,7 +51,7 @@ void Game::UpdateModel()
 				memeField.Reveal(mousePos);
 				if (memeField.IsMemeRevealed(mousePos))
 				{
-					// Gameover~
+					gameoverSound.Play();
 				}
 			}
 

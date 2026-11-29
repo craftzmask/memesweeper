@@ -24,6 +24,7 @@
 #include "Mouse.h"
 #include "Graphics.h"
 #include "MemeField.h"
+#include "Sound.h"
 
 class Game
 {
@@ -46,5 +47,6 @@ private:
 	MemeField memeField;
 	bool isLeftPressedReleased = true;
 	bool isRightPressedReleased = true;
+	Sound gameoverSound;
 	/********************************/
 };
