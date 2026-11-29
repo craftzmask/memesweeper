@@ -25,7 +25,7 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(3),
+	memeField(10),
 	gameoverSound(L"Engine_spayed.wav")
 {
 }
@@ -66,4 +66,8 @@ void Game::UpdateModel()
 void Game::ComposeFrame()
 {
 	memeField.Draw(gfx);
+	if (memeField.IsGameWin())
+	{
+		SpriteCodex::DrawWin(Vei2(Graphics::ScreenWidth / 2, Graphics::ScreenHeight / 2), gfx);
+	}
 }

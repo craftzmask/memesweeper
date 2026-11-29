@@ -45,6 +45,8 @@ public:
 	bool Contains(const Vei2& point) const;
 	int CountMemes(const Vei2& gridPos) const;
 	bool IsMemeRevealed(const Vei2& screenPos) const;
+	bool IsGameWin() const;
+
 private:
 	Vei2 ScreenToGrid(const Vei2& screenPos) const;
 
@@ -56,4 +58,5 @@ private:
 	Vei2 startGridPos = { (Graphics::ScreenWidth - SpriteCodex::tileSize * width) / 2,(Graphics::ScreenHeight - SpriteCodex::tileSize * height) / 2 };
 	Tile tiles[width * height];
 	bool isMemeRevealed = false;
+	int nHiddenTiles = width * height;
 };

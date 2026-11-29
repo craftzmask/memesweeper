@@ -65,12 +65,20 @@ void MemeField::Reveal(const Vei2& screenPos)
 	if (!isMemeRevealed)
 	{
 		Tile& tile = TileAt(ScreenToGrid(screenPos));
-		
-		tile.Reveal();
-		if (tile.HasMeme())
+
+		if (!tile.IsRevealed())
 		{
-			isMemeRevealed = true;
+			tile.Reveal();
+			if (tile.HasMeme())
+			{
+				isMemeRevealed = true;
+			}
+			else
+			{
+				nHiddenTiles--;
+			}
 		}
+	
 	}
 }
 
@@ -119,6 +127,11 @@ int MemeField::CountMemes(const Vei2& gridPos) const
 bool MemeField::IsMemeRevealed(const Vei2& screenPos) const
 {
 	return isMemeRevealed;
+}
+
+bool MemeField::IsGameWin() const
+{
+	return nHiddenTiles == nMemes;
 }
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const
