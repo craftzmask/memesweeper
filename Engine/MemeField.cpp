@@ -151,6 +151,10 @@ void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& g
 			{
 				SpriteCodex::DrawTileBombRed(gridPos, gfx);
 			}
+			else
+			{
+				SpriteCodex::DrawTileNumber(neighborMemes, gridPos, gfx);
+			}
 		}
 		else
 		{
