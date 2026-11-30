@@ -25,7 +25,7 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(10),
+	memeField(8),
 	gameoverSound(L"Engine_spayed.wav")
 {
 }

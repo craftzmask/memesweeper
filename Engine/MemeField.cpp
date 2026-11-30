@@ -64,7 +64,8 @@ void MemeField::Reveal(const Vei2& screenPos)
 {
 	if (!isMemeRevealed && !IsGameWin())
 	{
-		Tile& tile = TileAt(ScreenToGrid(screenPos));
+		const Vei2& gridPos = ScreenToGrid(screenPos);
+		Tile& tile = TileAt(gridPos);
 
 		if (!tile.IsRevealed())
 		{
@@ -73,12 +74,23 @@ void MemeField::Reveal(const Vei2& screenPos)
 			{
 				isMemeRevealed = true;
 			}
-			else
+			else if (tile.GetNeighborMemes() == 0)
 			{
-				nHiddenTiles--;
+				for (int j = gridPos.y - 1; j <= gridPos.y + 1; j++)
+				{
+					for (int i = gridPos.x - 1; i <= gridPos.x + 1; i++)
+					{
+						if (j < 0 || j >= height || i < 0 || i >= width)
+						{
+							continue;
+						}
+
+						const Vei2 pos = { i, j };
+						Reveal(GridToScreen(pos));
+					}
+				}
 			}
 		}
-	
 	}
 }
 
@@ -139,6 +151,11 @@ Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const
 	return Vei2((screenPos - startGridPos) / SpriteCodex::tileSize);
 }
 
+Vei2 MemeField::GridToScreen(const Vei2& gridPos) const
+{
+	return Vei2(gridPos * SpriteCodex::tileSize) + startGridPos;
+}
+
 MemeField::Tile::Tile(int neighborMemes)
 	:
 	neighborMemes(neighborMemes)
@@ -186,10 +203,6 @@ void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& g
 		if (hasMeme)
 		{
 			SpriteCodex::DrawTileBomb(gridPos, gfx);
-		}
-		else if (state == State::Revealed)
-		{
-			SpriteCodex::DrawTile0(gridPos, gfx);
 		}
 		else if (state == State::Flagged)
 		{
@@ -240,6 +253,11 @@ void MemeField::Tile::Flag()
 	{
 		state = State::Hidden;
 	}
+}
+
+int MemeField::Tile::GetNeighborMemes() const
+{
+	return neighborMemes;
 }
 
 void MemeField::Tile::SetNeighborMemes(int neighborMemes)

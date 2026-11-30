@@ -26,6 +26,7 @@ private:
 		void SetMeme();
 		void Reveal();
 		void Flag();
+		int GetNeighborMemes() const;
 		void SetNeighborMemes(int nMemes);
 
 	private:
@@ -49,6 +50,7 @@ public:
 
 private:
 	Vei2 ScreenToGrid(const Vei2& screenPos) const;
+	Vei2 GridToScreen(const Vei2& gridPos) const;
 
 private:
 	int nMemes = 3;
