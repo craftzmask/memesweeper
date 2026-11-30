@@ -143,7 +143,13 @@ bool MemeField::IsMemeRevealed(const Vei2& screenPos) const
 
 bool MemeField::IsGameWin() const
 {
-	return nHiddenTiles == nMemes;
+	int countHidden = 0;
+	for (const Tile& tile : tiles)
+	{
+		countHidden += !tile.IsRevealed();
+	}
+
+	return countHidden == nMemes;
 }
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const

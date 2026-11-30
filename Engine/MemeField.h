@@ -60,5 +60,4 @@ private:
 	Vei2 startGridPos = { (Graphics::ScreenWidth - SpriteCodex::tileSize * width) / 2,(Graphics::ScreenHeight - SpriteCodex::tileSize * height) / 2 };
 	Tile tiles[width * height];
 	bool isMemeRevealed = false;
-	int nHiddenTiles = width * height;
 };
