@@ -207,11 +207,7 @@ void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& g
 	}
 	else
 	{
-		if (hasMeme)
-		{
-			SpriteCodex::DrawTileBomb(gridPos, gfx);
-		}
-		else if (state == State::Flagged)
+		if (state == State::Flagged)
 		{
 			SpriteCodex::DrawTileButton(gridPos, gfx);
 			SpriteCodex::DrawTileFlag(gridPos, gfx);
@@ -222,7 +218,14 @@ void MemeField::Tile::Draw(const Vei2& gridPos, bool isMemeRevealed, Graphics& g
 		}
 		else
 		{
-			SpriteCodex::DrawTileNumber(neighborMemes, gridPos, gfx);
+			if (hasMeme)
+			{
+				SpriteCodex::DrawTileBomb(gridPos, gfx);
+			}
+			else
+			{
+				SpriteCodex::DrawTileNumber(neighborMemes, gridPos, gfx);
+			}
 		}
 	}
 }

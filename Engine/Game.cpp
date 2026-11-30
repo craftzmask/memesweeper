@@ -26,7 +26,7 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(gfx.GetRect().GetCenter(), 8),
+	memeField(gfx.GetRect().GetCenter(), 4),
 	gameoverSound(L"Engine_spayed.wav")
 {
 }
