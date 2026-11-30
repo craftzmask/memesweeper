@@ -20,12 +20,13 @@
  ******************************************************************************************/
 #include "MainWindow.h"
 #include "Game.h"
+#include "SpriteCodex.h"
 
 Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(8),
+	memeField(gfx.GetRect().GetCenter(), 8),
 	gameoverSound(L"Engine_spayed.wav")
 {
 }

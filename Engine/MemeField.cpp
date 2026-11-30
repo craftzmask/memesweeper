@@ -2,9 +2,10 @@
 #include "SpriteCodex.h"
 #include <random>
 
-MemeField::MemeField(int nMemes)
+MemeField::MemeField(const Vei2& center, int nMemes)
 	:
-	nMemes(nMemes)
+	nMemes(nMemes),
+	topLeft(center - Vei2(width * SpriteCodex::tileSize, height * SpriteCodex::tileSize) / 2)
 {
 	std::random_device rd;
 	std::mt19937 rng(rd());
@@ -44,7 +45,7 @@ void MemeField::Draw(Graphics& gfx) const
 	{
 		for (int x = 0; x < width; x++)
 		{
-			const Vei2 screenPos(startGridPos + Vei2(x, y) * SpriteCodex::tileSize);
+			const Vei2 screenPos(topLeft + Vei2(x, y) * SpriteCodex::tileSize);
 			TileAt(ScreenToGrid(screenPos)).Draw(screenPos, isMemeRevealed, gfx);
 		}
 	}
@@ -52,7 +53,7 @@ void MemeField::Draw(Graphics& gfx) const
 
 RectI MemeField::GetRect() const
 {
-	return RectI(startGridPos, width * SpriteCodex::tileSize, height * SpriteCodex::tileSize);
+	return RectI(topLeft, width * SpriteCodex::tileSize, height * SpriteCodex::tileSize);
 }
 
 const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
@@ -154,12 +155,12 @@ bool MemeField::IsGameWin() const
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const
 {
-	return Vei2((screenPos - startGridPos) / SpriteCodex::tileSize);
+	return Vei2((screenPos - topLeft) / SpriteCodex::tileSize);
 }
 
 Vei2 MemeField::GridToScreen(const Vei2& gridPos) const
 {
-	return Vei2(gridPos * SpriteCodex::tileSize) + startGridPos;
+	return Vei2(gridPos * SpriteCodex::tileSize) + topLeft;
 }
 
 MemeField::Tile::Tile(int neighborMemes)

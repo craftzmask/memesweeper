@@ -2,7 +2,6 @@
 #include "Graphics.h"
 #include "RectI.h"
 #include "Vei2.h"
-#include "SpriteCodex.h"
 
 class MemeField
 {
@@ -36,7 +35,7 @@ private:
 	};
 
 public:
-	MemeField(int nMemes);
+	MemeField(const Vei2& topLeft, int nMemes);
 	void Draw(Graphics& gfx) const;
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
@@ -57,7 +56,7 @@ private:
 	static constexpr int width = 10;
 	static constexpr int height = 5;
 	static constexpr int borderWidth = 10;
-	Vei2 startGridPos = { (Graphics::ScreenWidth - SpriteCodex::tileSize * width) / 2,(Graphics::ScreenHeight - SpriteCodex::tileSize * height) / 2 };
+	Vei2 topLeft;
 	Tile tiles[width * height];
 	bool isMemeRevealed = false;
 };
