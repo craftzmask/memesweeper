@@ -46,7 +46,7 @@ void MemeField::Draw(Graphics& gfx) const
 		for (int x = 0; x < width; x++)
 		{
 			const Vei2 screenPos(topLeft + Vei2(x, y) * SpriteCodex::tileSize);
-			TileAt(ScreenToGrid(screenPos)).Draw(screenPos, isMemeRevealed, gfx);
+			TileAt(ScreenToGrid(screenPos)).Draw(screenPos, isGameLost, gfx);
 		}
 	}
 }
@@ -63,7 +63,7 @@ const MemeField::Tile& MemeField::TileAt(const Vei2& gridPos) const
 
 void MemeField::Reveal(const Vei2& screenPos)
 {
-	if (!isMemeRevealed && !IsGameWin())
+	if (!isGameLost && !IsGameWin())
 	{
 		const Vei2& gridPos = ScreenToGrid(screenPos);
 		Tile& tile = TileAt(gridPos);
@@ -73,7 +73,7 @@ void MemeField::Reveal(const Vei2& screenPos)
 			tile.Reveal();
 			if (tile.HasMeme())
 			{
-				isMemeRevealed = true;
+				isGameLost = true;
 			}
 			else if (tile.GetNeighborMemes() == 0)
 			{
@@ -97,7 +97,7 @@ void MemeField::Reveal(const Vei2& screenPos)
 
 void MemeField::Flag(const Vei2& screenPos)
 {
-	if (!isMemeRevealed)
+	if (!isGameLost)
 	{
 		TileAt(ScreenToGrid(screenPos)).Flag();
 	}
@@ -137,11 +137,6 @@ int MemeField::CountMemes(const Vei2& gridPos) const
 	return count;
 }
 
-bool MemeField::IsMemeRevealed(const Vei2& screenPos) const
-{
-	return isMemeRevealed;
-}
-
 bool MemeField::IsGameWin() const
 {
 	int countHidden = 0;
@@ -151,6 +146,11 @@ bool MemeField::IsGameWin() const
 	}
 
 	return countHidden == nMemes;
+}
+
+bool MemeField::IsGameLost() const
+{
+	return isGameLost;
 }
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const

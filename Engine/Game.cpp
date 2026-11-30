@@ -41,24 +41,27 @@ void Game::Go()
 
 void Game::UpdateModel()
 {
-	while (!wnd.mouse.IsEmpty())
+	if (!memeField.IsGameWin() && !memeField.IsGameLost())
 	{
-		const Mouse::Event e = wnd.mouse.Read();
-		const Vei2 mousePos = e.GetPos();
-		if (memeField.Contains(mousePos))
+		while (!wnd.mouse.IsEmpty())
 		{
-			if (e.GetType() == Mouse::Event::Type::LPress)
+			const Mouse::Event e = wnd.mouse.Read();
+			const Vei2 mousePos = e.GetPos();
+			if (memeField.Contains(mousePos))
 			{
-				memeField.Reveal(mousePos);
-				if (memeField.IsMemeRevealed(mousePos))
+				if (e.GetType() == Mouse::Event::Type::LPress)
 				{
-					gameoverSound.Play();
+					memeField.Reveal(mousePos);
+					if (memeField.IsGameLost())
+					{
+						gameoverSound.Play();
+					}
 				}
-			}
 
-			if (e.GetType() == Mouse::Event::Type::RPress)
-			{
-				memeField.Flag(mousePos);
+				if (e.GetType() == Mouse::Event::Type::RPress)
+				{
+					memeField.Flag(mousePos);
+				}
 			}
 		}
 	}

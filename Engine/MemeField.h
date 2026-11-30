@@ -44,8 +44,8 @@ public:
 	Tile& TileAt(const Vei2& gridPos);
 	bool Contains(const Vei2& point) const;
 	int CountMemes(const Vei2& gridPos) const;
-	bool IsMemeRevealed(const Vei2& screenPos) const;
 	bool IsGameWin() const;
+	bool IsGameLost() const;
 
 private:
 	Vei2 ScreenToGrid(const Vei2& screenPos) const;
@@ -58,5 +58,5 @@ private:
 	static constexpr int borderWidth = 10;
 	Vei2 topLeft;
 	Tile tiles[width * height];
-	bool isMemeRevealed = false;
+	bool isGameLost = false;
 };
