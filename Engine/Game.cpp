@@ -26,7 +26,6 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	memeField(gfx.GetRect().GetCenter(), 4),
 	gameoverSound(L"Engine_spayed.wav"),
 	menu({ gfx.GetRect().GetCenter().x, 200 })
 {
@@ -42,20 +41,31 @@ void Game::Go()
 
 void Game::UpdateModel()
 {
-	if (!memeField.IsGameWin() && !memeField.IsGameLost())
+	if (state == State::Memesweeper && (memeField->IsGameLost() || memeField->IsGameWin()))
 	{
-		while (!wnd.mouse.IsEmpty())
+		if (wnd.kbd.KeyIsPressed(VK_RETURN))
 		{
-			const Mouse::Event e = wnd.mouse.Read();
-			if (state == State::Memesweeper)
+			state = State::SelectionMenu;
+			memeField->FreeTiles();
+			delete memeField;
+			memeField = nullptr;
+		}
+	}
+
+	while (!wnd.mouse.IsEmpty())
+	{
+		const Mouse::Event e = wnd.mouse.Read();
+		if (state == State::Memesweeper)
+		{
+			if (!memeField->IsGameWin() && !memeField->IsGameLost())
 			{
 				const Vei2 mousePos = e.GetPos();
-				if (memeField.Contains(mousePos))
+				if (memeField->Contains(mousePos))
 				{
 					if (e.GetType() == Mouse::Event::Type::LPress)
 					{
-						memeField.Reveal(mousePos);
-						if (memeField.IsGameLost())
+						memeField->Reveal(mousePos);
+						if (memeField->IsGameLost())
 						{
 							gameoverSound.Play();
 						}
@@ -63,20 +73,29 @@ void Game::UpdateModel()
 
 					if (e.GetType() == Mouse::Event::Type::RPress)
 					{
-						memeField.Flag(mousePos);
+						memeField->Flag(mousePos);
 					}
 				}
 			}
-			else
+		}
+		else
+		{
+			const SelectionMenu::Size s = menu.ProcessMouse(e);
+			Vei2 center = gfx.GetRect().GetCenter();
+			switch (s)
 			{
-				const SelectionMenu::Size s = menu.ProcessMouse(e);
-				switch (s)
-				{
-				case SelectionMenu::Size::Small:
-				case SelectionMenu::Size::Medium:
-				case SelectionMenu::Size::Large:
-					state = State::Memesweeper;
-				}
+			case SelectionMenu::Size::Small:
+				memeField = new MemeField(center, 4, 8, 4);
+				state = State::Memesweeper;
+				break;
+			case SelectionMenu::Size::Medium:
+				memeField = new MemeField(center, 10, 14, 7);
+				state = State::Memesweeper;
+				break;
+			case SelectionMenu::Size::Large:
+				memeField = new MemeField(center, 20, 20, 10);
+				state = State::Memesweeper;
+				break;
 			}
 		}
 	}
@@ -86,8 +105,8 @@ void Game::ComposeFrame()
 {
 	if (state == State::Memesweeper)
 	{
-		memeField.Draw(gfx);
-		if (memeField.IsGameWin())
+		memeField->Draw(gfx);
+		if (memeField->IsGameWin())
 		{
 			SpriteCodex::DrawWin(Vei2(Graphics::ScreenWidth / 2, Graphics::ScreenHeight / 2), gfx);
 		}

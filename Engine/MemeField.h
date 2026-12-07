@@ -35,7 +35,9 @@ private:
 	};
 
 public:
-	MemeField(const Vei2& topLeft, int nMemes);
+	MemeField() = default;
+	MemeField(const Vei2& center, int nMemes);
+	MemeField(const Vei2& center, int nMemes, int width, int height);
 	void Draw(Graphics& gfx) const;
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
@@ -46,17 +48,17 @@ public:
 	int CountMemes(const Vei2& gridPos) const;
 	bool IsGameWin() const;
 	bool IsGameLost() const;
-
+	void FreeTiles();
 private:
 	Vei2 ScreenToGrid(const Vei2& screenPos) const;
 	Vei2 GridToScreen(const Vei2& gridPos) const;
 
 private:
 	int nMemes = 3;
-	static constexpr int width = 10;
-	static constexpr int height = 5;
+	int width = 10;
+	int height = 5;
 	static constexpr int borderWidth = 10;
 	Vei2 topLeft;
-	Tile tiles[width * height];
+	Tile* tiles = nullptr;
 	bool isGameLost = false;
 };

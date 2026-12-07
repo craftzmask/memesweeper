@@ -31,7 +31,8 @@ private:
 	enum class State
 	{
 		SelectionMenu,
-		Memesweeper
+		Memesweeper,
+		GameOver
 	};
 public:
 	Game( class MainWindow& wnd );
@@ -49,7 +50,7 @@ private:
 	Graphics gfx;
 	/********************************/
 	/*  User Variables              */
-	MemeField memeField;
+	MemeField* memeField = nullptr;
 	bool isLeftPressedReleased = true;
 	bool isRightPressedReleased = true;
 	Sound gameoverSound;

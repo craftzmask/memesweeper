@@ -4,9 +4,19 @@
 
 MemeField::MemeField(const Vei2& center, int nMemes)
 	:
-	nMemes(nMemes),
-	topLeft(center - Vei2(width * SpriteCodex::tileSize, height * SpriteCodex::tileSize) / 2)
+	MemeField(center, nMemes, 10, 5)
 {
+}
+
+MemeField::MemeField(const Vei2& center, int nMemes, int width, int height)
+	:
+	topLeft(center - Vei2(width * SpriteCodex::tileSize, height * SpriteCodex::tileSize) / 2),
+	nMemes(nMemes),
+	width(width),
+	height(height)
+{
+	tiles = new Tile[width * height];
+
 	std::random_device rd;
 	std::mt19937 rng(rd());
 	std::uniform_int_distribution<int> xDist(0, width - 1);
@@ -140,9 +150,8 @@ int MemeField::CountMemes(const Vei2& gridPos) const
 bool MemeField::IsGameWin() const
 {
 	int countHidden = 0;
-	for (const Tile& tile : tiles)
-	{
-		countHidden += !tile.IsRevealed();
+	for (int i = 0; i < width * height; i++) {
+		countHidden += !tiles[i].IsRevealed();
 	}
 
 	return countHidden == nMemes;
@@ -151,6 +160,15 @@ bool MemeField::IsGameWin() const
 bool MemeField::IsGameLost() const
 {
 	return isGameLost;
+}
+
+void MemeField::FreeTiles()
+{
+	if (tiles != nullptr)
+	{
+		delete [] tiles;
+		tiles = nullptr;
+	}
 }
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const
