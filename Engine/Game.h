@@ -23,9 +23,16 @@
 #include "Graphics.h"
 #include "MemeField.h"
 #include "Sound.h"
+#include "SelectionMenu.h"
 
 class Game
 {
+private:
+	enum class State
+	{
+		SelectionMenu,
+		Memesweeper
+	};
 public:
 	Game( class MainWindow& wnd );
 	Game( const Game& ) = delete;
@@ -46,5 +53,7 @@ private:
 	bool isLeftPressedReleased = true;
 	bool isRightPressedReleased = true;
 	Sound gameoverSound;
+	SelectionMenu menu;
+	State state = State::SelectionMenu;
 	/********************************/
 };
