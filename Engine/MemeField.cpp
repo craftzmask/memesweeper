@@ -13,7 +13,8 @@ MemeField::MemeField(const Vei2& center, int nMemes, int width, int height)
 	topLeft(center - Vei2(width * SpriteCodex::tileSize, height * SpriteCodex::tileSize) / 2),
 	nMemes(nMemes),
 	width(width),
-	height(height)
+	height(height),
+	gameoverSound(L"Engine_spayed.wav")
 {
 	tiles = new Tile[width * height];
 
@@ -84,6 +85,7 @@ void MemeField::Reveal(const Vei2& screenPos)
 			if (tile.HasMeme())
 			{
 				isGameLost = true;
+				gameoverSound.Play();
 			}
 			else if (tile.GetNeighborMemes() == 0)
 			{

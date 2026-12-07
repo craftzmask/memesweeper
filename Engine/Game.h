@@ -22,7 +22,6 @@
 
 #include "Graphics.h"
 #include "MemeField.h"
-#include "Sound.h"
 #include "SelectionMenu.h"
 
 class Game
@@ -53,7 +52,6 @@ private:
 	MemeField* memeField = nullptr;
 	bool isLeftPressedReleased = true;
 	bool isRightPressedReleased = true;
-	Sound gameoverSound;
 	SelectionMenu menu;
 	State state = State::SelectionMenu;
 	/********************************/

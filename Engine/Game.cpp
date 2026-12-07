@@ -26,7 +26,6 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd),
-	gameoverSound(L"Engine_spayed.wav"),
 	menu({ gfx.GetRect().GetCenter().x, 200 })
 {
 }
@@ -65,10 +64,6 @@ void Game::UpdateModel()
 					if (e.GetType() == Mouse::Event::Type::LPress)
 					{
 						memeField->Reveal(mousePos);
-						if (memeField->IsGameLost())
-						{
-							gameoverSound.Play();
-						}
 					}
 
 					if (e.GetType() == Mouse::Event::Type::RPress)

@@ -2,6 +2,7 @@
 #include "Graphics.h"
 #include "RectI.h"
 #include "Vei2.h"
+#include "Sound.h"
 
 class MemeField
 {
@@ -61,4 +62,5 @@ private:
 	Vei2 topLeft;
 	Tile* tiles = nullptr;
 	bool isGameLost = false;
+	Sound gameoverSound;
 };
