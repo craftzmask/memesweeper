@@ -39,6 +39,7 @@ public:
 	MemeField() = default;
 	MemeField(const Vei2& center, int nMemes);
 	MemeField(const Vei2& center, int nMemes, int width, int height);
+	~MemeField();
 	void Draw(Graphics& gfx) const;
 	RectI GetRect() const;
 	const Tile& TileAt(const Vei2& gridPos) const;
@@ -49,7 +50,6 @@ public:
 	int CountMemes(const Vei2& gridPos) const;
 	bool IsGameWin() const;
 	bool IsGameLost() const;
-	void FreeTiles();
 private:
 	Vei2 ScreenToGrid(const Vei2& screenPos) const;
 	Vei2 GridToScreen(const Vei2& gridPos) const;

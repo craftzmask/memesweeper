@@ -45,7 +45,6 @@ void Game::UpdateModel()
 		if (wnd.kbd.KeyIsPressed(VK_RETURN))
 		{
 			state = State::SelectionMenu;
-			memeField->FreeTiles();
 			delete memeField;
 			memeField = nullptr;
 		}

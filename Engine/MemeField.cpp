@@ -14,7 +14,7 @@ MemeField::MemeField(const Vei2& center, int nMemes, int width, int height)
 	nMemes(nMemes),
 	width(width),
 	height(height),
-	gameoverSound(L"Engine_spayed.wav")
+	gameoverSound(L"spayed.wav")
 {
 	tiles = new Tile[width * height];
 
@@ -44,6 +44,15 @@ MemeField::MemeField(const Vei2& center, int nMemes, int width, int height)
 				TileAt(pos).SetNeighborMemes(CountMemes(pos));
 			}
 		}
+	}
+}
+
+MemeField::~MemeField()
+{
+	if (tiles != nullptr)
+	{
+		delete[] tiles;
+		tiles = nullptr;
 	}
 }
 
@@ -162,15 +171,6 @@ bool MemeField::IsGameWin() const
 bool MemeField::IsGameLost() const
 {
 	return isGameLost;
-}
-
-void MemeField::FreeTiles()
-{
-	if (tiles != nullptr)
-	{
-		delete [] tiles;
-		tiles = nullptr;
-	}
 }
 
 Vei2 MemeField::ScreenToGrid(const Vei2& screenPos) const
